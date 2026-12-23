@@ -1,0 +1,386 @@
+
+/* 1. Основные цвета сайта */
+
+:root {
+    --background: #f3f6fa;
+    --white: #ffffff;
+    --primary: #234c78;
+    --primary-dark: #173653;
+    --text: #243447;
+    --muted: #68788a;
+    --border: #d8e0e9;
+    --success: #237849;
+    --warning: #a66b13;
+    --danger: #b43b3b;
+}
+
+/* 2. Общие настройки */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.container {
+    width: 92%;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+/* 3. Шапка сайта */
+
+.header {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 32px 0 36px;
+}
+
+.subtitle {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c4d5e8;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 34px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #dbe6f2;
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+/* 4. Описание экспертной системы */
+
+.intro {
+    padding: 24px 0 18px;
+}
+
+.intro h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.intro p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* 5. Расположение карточек */
+
+#expert-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.card h2 {
+    color: var(--primary);
+    font-size: 19px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* 6. Вопросы и поля ввода */
+
+.question {
+    margin: 0 0 20px;
+    padding: 0;
+    border: none;
+    min-width: 0;
+}
+
+.question:last-child {
+    margin-bottom: 0;
+}
+
+.question legend,
+.question > label[for] {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+input[type="number"] {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+}
+
+input[type="number"]:focus {
+    border-color: var(--primary);
+    outline: 3px solid #234c781a;
+}
+
+input::placeholder {
+    color: #8995a3;
+}
+
+/* 7. Переключатели «Да» и «Нет» */
+
+fieldset label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 95px;
+    padding: 8px 16px;
+    margin: 0 8px 6px 0;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    background: #f8fafc;
+    transition: 0.15s;
+}
+
+fieldset label:hover {
+    border-color: var(--primary);
+    background: #edf3fa;
+}
+
+fieldset label:has(input:checked) {
+    border-color: var(--primary);
+    background: #e8f0fa;
+    color: var(--primary);
+}
+
+input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--primary);
+}
+
+.hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+/* 8. Кнопки управления */
+
+.actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 4px 0 8px;
+}
+
+button {
+    border-radius: 7px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.15s;
+}
+
+.primary-button {
+    background: var(--primary);
+    color: var(--white);
+    border: 1px solid var(--primary);
+}
+
+.primary-button:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-button {
+    background: var(--white);
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+    background: #e8f0fa;
+    border-color: var(--primary);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #769bc8;
+    outline-offset: 3px;
+}
+
+/* 9. Экспертное заключение */
+
+.result {
+    margin-top: 18px;
+    border-left: 5px solid var(--primary);
+}
+
+.result.success {
+    border-left-color: var(--success);
+    background: #f3faf5;
+}
+
+.result.warning {
+    border-left-color: var(--warning);
+    background: #fffaf0;
+}
+
+.result.danger {
+    border-left-color: var(--danger);
+    background: #fff5f5;
+}
+
+.result h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.result.success #result-title {
+    color: var(--success);
+}
+
+.result.warning #result-title {
+    color: var(--warning);
+}
+
+.result.danger #result-title {
+    color: var(--danger);
+}
+
+/* 10. Отображение лимита возмещения */
+
+#limit-block {
+    display: inline-block;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 26px;
+    margin-bottom: 18px;
+}
+
+#limit-block p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#result-limit {
+    display: block;
+    font-size: 32px;
+    color: var(--primary);
+}
+
+#result-description {
+    margin-bottom: 22px;
+}
+
+/* 11. Ход принятия решения */
+
+#check-results {
+    padding-left: 24px;
+    margin-bottom: 0;
+}
+
+#check-results li {
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+#check-results li:last-child {
+    border-bottom: none;
+}
+
+/* 12. Нормативная основа */
+
+.sources {
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.sources h2 {
+    font-size: 17px;
+}
+
+.sources a {
+    color: var(--primary);
+    text-underline-offset: 3px;
+}
+
+.sources a:hover {
+    color: var(--primary-dark);
+}
+
+/* 13. Нижняя часть сайта */
+
+footer {
+    padding: 24px 0;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+/* 14. Адаптация под мобильные устройства */
+
+@media (max-width: 768px) {
+    #expert-form {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+
+    .header {
+        padding: 24px 0;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions button {
+        width: 100%;
+    }
+}

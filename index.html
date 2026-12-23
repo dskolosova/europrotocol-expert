@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Европротокол — экспертная система</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <span class="subtitle">Экспертная система</span>
+            <h1>Оформление ДТП по европротоколу</h1>
+            <p>
+                Оценка возможности и целесообразности оформления
+                ДТП без участия сотрудников ГИБДД
+            </p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Описание экспертной системы -->
+        <section class="intro">
+            <h2>О системе</h2>
+            <p>
+                Ответьте на вопросы об обстоятельствах ДТП.
+                Экспертная система проверит необходимые условия,
+                определит применимый лимит страхового возмещения
+                и сформирует обоснованное заключение.
+            </p>
+        </section>
+
+        <form id="expert-form">
+
+            <!-- Критерий 1. Количество транспортных средств -->
+            <section class="card">
+                <h2>01. Количество транспортных средств</h2>
+
+                <div class="question">
+                    <label for="vehicles">
+                        Количество столкнувшихся транспортных средств
+                    </label>
+
+                    <input type="number" id="vehicles"
+                           min="1" step="1"
+                           placeholder="Введите количество" required>
+                </div>
+            </section>
+
+            <!-- Критерий 2. Причиненный вред -->
+            <section class="card">
+                <h2>02. Причиненный вред</h2>
+
+                <fieldset class="question">
+                    <legend>
+                        Пострадавшие люди и повреждения иного
+                        имущества отсутствуют?
+                    </legend>
+
+                    <label>
+                        <input type="radio" name="harm"
+                               value="yes" required> Да
+                    </label>
+
+                    <label>
+                        <input type="radio" name="harm"
+                               value="no"> Нет
+                    </label>
+                </fieldset>
+            </section>
+
+            <!-- Критерий 3. Страхование ОСАГО -->
+            <section class="card">
+                <h2>03. Страхование ОСАГО</h2>
+
+                <fieldset class="question">
+                    <legend>
+                        У обоих владельцев транспортных средств
+                        имеются действующие полисы ОСАГО?
+                    </legend>
+
+                    <label>
+                        <input type="radio" name="insurance"
+                               value="yes" required> Да
+                    </label>
+
+                    <label>
+                        <input type="radio" name="insurance"
+                               value="no"> Нет
+                    </label>
+                </fieldset>
+            </section>
+
+            <!-- Критерий 4. Наличие разногласий -->
+            <section class="card">
+                <h2>04. Наличие разногласий</h2>
+
+                <fieldset class="question">
+                    <legend>
+                        Между участниками ДТП присутствуют разногласия?
+                    </legend>
+
+                    <label>
+                        <input type="radio" name="disagreement"
+                               value="yes" required> Да
+                    </label>
+
+                    <label>
+                        <input type="radio" name="disagreement"
+                               value="no"> Нет
+                    </label>
+                </fieldset>
+            </section>
+
+            <!-- Критерий 5. Фотофиксация -->
+            <section class="card">
+                <h2>05. Фотофиксация</h2>
+
+                <fieldset class="question">
+                    <legend>
+                        Выполнена надлежащая фотофиксация?
+                    </legend>
+
+                    <p class="hint">
+                        Фотофиксация должна быть выполнена
+                        в установленном порядке с использованием
+                        предусмотренного для этого приложения
+                        и передачей данных в информационную
+                        систему страхования.
+                        Обычных фотографий недостаточно.
+                    </p>
+
+                    <label>
+                        <input type="radio" name="photo"
+                               value="yes" required> Да
+                    </label>
+
+                    <label>
+                        <input type="radio" name="photo"
+                               value="no"> Нет
+                    </label>
+                </fieldset>
+            </section>
+
+            <!-- Критерий 6. Оценка ущерба -->
+            <section class="card">
+                <h2>06. Оценка ущерба</h2>
+
+                <div class="question">
+                    <label for="damage">
+                        Предполагаемый размер ущерба, тыс. руб.
+                    </label>
+
+                    <input type="number" id="damage"
+                           min="0" step="0.1"
+                           placeholder="Например, 150" required>
+
+                    <p class="hint">
+                        Например, 150,5 соответствует 150 500 рублям.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Кнопки управления -->
+            <div class="actions">
+
+                <button type="submit" class="primary-button">
+                    Получить экспертное заключение
+                </button>
+
+                <button type="reset" class="secondary-button">
+                    Очистить поля
+                </button>
+
+                <button type="button" id="example-button"
+                        class="secondary-button">
+                    Заполнить пример
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Экспертное заключение -->
+        <section id="result" class="card result"
+                 aria-live="polite" hidden>
+
+            <h2>Экспертное заключение</h2>
+
+            <h3 id="result-title"></h3>
+
+            <!-- Применимый лимит страхового возмещения -->
+            <div id="limit-block" hidden>
+                <p>Лимит страхового возмещения</p>
+                <strong id="result-limit"></strong>
+            </div>
+
+            <!-- Объяснение принятого решения -->
+            <p id="result-description"></p>
+
+            <!-- Результаты экспертных проверок -->
+            <h3>Результаты экспертной проверки</h3>
+            <ol id="check-results"></ol>
+
+            <p class="hint">
+                Заключение носит предварительный характер
+                и не гарантирует страховую выплату.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Подключение программной логики -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+
